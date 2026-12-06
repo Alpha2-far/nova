@@ -19,8 +19,10 @@ Puis ouvrir `http://127.0.0.1:4173/`.
 - `PAPER-PLAN.md` : état de la maquette Paper.
 - `ANIMATIONS.md` : effets relevés sur Innovix, cadence NOMA et vérifications.
 
-La version desktop reprend les valeurs utilisées pour construire Paper, dont la largeur de 1440 px et les bandes verticales totalisant 8237 px à cette largeur. Des règles à 1199, 1023, 767 et 359 px adaptent les colonnes, la typographie, les images et le footer aux petits écrans. Sur mobile, les quatre entrées de navigation restent visibles sous le logo ; l’action du header prend la forme d’un cercle accessible. Le footer HTML est complet, y compris les éléments que la limite MCP avait empêché d’ajouter à Paper.
+La version desktop reprend les valeurs utilisées pour construire Paper, dont la largeur de 1440 px et les bandes verticales totalisant 8237 px à cette largeur. Des règles à 1199, 1023, 809 et 359 px adaptent les colonnes, la typographie, les images et le footer. Sur téléphone, un bouton ouvre les quatre liens de navigation. Le titre du hero s’aligne à gauche. La grande image et la signature précèdent le visuel secondaire, le texte et le bouton de contact.
 
-Les liens vers About, Pages, Contact, les services, le portfolio, le journal et les projets pointent vers leurs futures pages `.html`. Ces pages ne sont pas créées dans cette étape. Le lien e-mail du footer est opérationnel. Les flèches du bloc Approche commandent le carrousel lent sur les écrans larges ; les trois cartes restent affichées en liste sur mobile et en mode de réduction des mouvements.
+La palette associe le blanc du fond au beige du manifeste, à la sauge des cartes, au vert forêt des boutons et au vert profond du footer. Le vert clair souligne les actions et l’invitation à prendre contact.
+
+Les liens vers About, Pages, Contact, les services, le portfolio, le journal et les projets pointent vers leurs futures pages `.html`. Ces pages ne sont pas créées dans cette étape. Le lien e-mail du footer est opérationnel. Le carrousel Approche suit le comportement d’Innovix avec trois cartes et une boucle manuelle sur desktop, deux cartes et un défilement automatique sur tablette, puis une liste sur téléphone. Le mode de réduction des mouvements affiche les trois cartes en liste.
 
 Inter est distribuée sous la SIL Open Font License, conservée dans `assets/Inter-LICENSE.txt`.
