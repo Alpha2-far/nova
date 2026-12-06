@@ -78,7 +78,7 @@ a:focus-visible { outline: 2px solid var(--olive); outline-offset: 6px; border-r
 .signature-title { font-size: 22px; line-height: 28px; font-weight: 600; }
 .signature-subtitle { padding-top: 12px; font-size: 18px; line-height: 24px; color: var(--muted); }
 
-/* Presentation: a 708 / 502 split and two overlapping images. */
+/* Presentation: a 708 / 502 split. */
 .about-section { min-height: 816px; padding-top: 122px; }
 .about-columns { display: grid; grid-template-columns: minmax(0, 708fr) minmax(0, 502fr); gap: 86px; }
 .about-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 48px; }
@@ -87,10 +87,7 @@ a:focus-visible { outline: 2px solid var(--olive); outline-offset: 6px; border-r
 .count-value { font-size: 56px; line-height: 64px; font-weight: 600; letter-spacing: -0.04em; }
 .count-value span { font-size: 28px; font-weight: 400; color: var(--olive); }
 .expertise-count > p:last-child { font-size: 18px; line-height: 26px; color: var(--muted); }
-.about-collage { position: relative; height: 550px; }
-.about-collage img { position: absolute; width: calc(100% - 22px); object-fit: cover; border-radius: 24px; }
-.collage-back { left: 0; top: 0; height: 356px; }
-.collage-front { left: 22px; top: 248px; height: 300px; object-position: center 35%; }
+.about-image { width: 100%; height: auto; align-self: start; border-radius: 24px; }
 
 .manifesto { min-height: 264px; display: flex; align-items: center; text-align: center; background: var(--linen); }
 .manifesto h2 { font-size: 48px; line-height: 56px; font-weight: 800; letter-spacing: -0.035em; }
@@ -191,7 +188,7 @@ a:focus-visible { outline: 2px solid var(--olive); outline-offset: 6px; border-r
 .reveal--rise { --reveal-y: 50px; }
 .reveal--mount { --reveal-delay: 400ms; --reveal-opacity: 0.001; }
 .hero-action { --reveal-delay: 600ms; --reveal-duration: 400ms; }
-.hero-signature, .about-collage { --reveal-delay: 0ms; }
+.hero-signature, .about-image { --reveal-delay: 0ms; }
 .service-list, .footer-contact, .footer-bottom { --reveal-delay: 400ms; }
 .footer-nav + .footer-nav { --reveal-delay: 300ms; }
 .motion-ready .reveal.reveal--instant { transition: none; }
@@ -300,9 +297,6 @@ a:focus-visible { outline: 2px solid var(--olive); outline-offset: 6px; border-r
   .about-copy { gap: 32px; }
   .about-statement { font-size: 28px; line-height: 40px; }
   .expertise-count { padding-top: 24px; }
-  .about-collage { height: 440px; }
-  .collage-back { height: 280px; }
-  .collage-front { top: 200px; height: 240px; }
   .manifesto h2, .portfolio-heading h2, .vision-section h2 { font-size: 40px; line-height: 48px; }
   .services-heading { height: auto; gap: 32px; padding-bottom: 32px; }
   .services-heading h2 { max-width: 65%; font-size: 28px; line-height: 36px; }
@@ -344,7 +338,7 @@ a:focus-visible { outline: 2px solid var(--olive); outline-offset: 6px; border-r
   .hero-signature { grid-row: 4; padding-top: 0; }
   .hero-detail { grid-row: 5; width: min(100%, 480px); margin-top: 12px; }
   .about-columns { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-  .about-collage { width: min(100%, 620px); }
+  .about-image { max-width: 502px; }
   .vision-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; width: min(100%, 560px); margin-inline: auto; }
   .vision-copy { padding: 24px; }
   .vision-copy h3 { font-size: 24px; line-height: 32px; }
@@ -404,10 +398,6 @@ a:focus-visible { outline: 2px solid var(--olive); outline-offset: 6px; border-r
   .count-value { font-size: 48px; line-height: 56px; }
   .count-value span { font-size: 24px; }
   .about-columns { gap: 32px; }
-  .about-collage { height: auto; aspect-ratio: 1 / 1.1; }
-  .about-collage img { width: calc(100% - 16px); }
-  .collage-back { height: 62%; }
-  .collage-front { left: 16px; top: 45%; height: 55%; }
   .manifesto h2, .portfolio-heading h2, .vision-section h2 { font-size: clamp(28px, 7.8vw, 36px); line-height: 1.14; }
   .manifesto p { padding-top: 20px; font-size: 18px; line-height: 28px; }
   .services-heading { flex-direction: column; gap: 16px; }
