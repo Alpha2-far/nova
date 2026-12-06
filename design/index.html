@@ -43,7 +43,10 @@
             <h1 id="hero-title" class="text-reveal">NOUS DONNONS UNE IMAGE<br />À VOTRE HISTOIRE.</h1>
             <div class="hero-columns">
               <div class="hero-right">
-                <img class="hero-image reveal reveal--mount" src="assets/noma-hero-team.jpg" alt="Deux personnes dans l’univers créatif de NOMA, entourées d’ordinateurs et de matériel photo." width="831" height="430" fetchpriority="high" />
+                <video class="hero-video" src="assets/noma-hero.mp4" poster="assets/noma-hero-poster.webp"
+                  width="1916" height="1078" controls loop muted playsinline preload="none" aria-label="Vidéo NOMA Agency">
+                  <a href="assets/noma-hero.mp4">Voir la vidéo NOMA Agency</a>
+                </video>
                 <div class="hero-signature reveal">
                   <span class="signature-mark" aria-hidden="true">N</span>
                   <div><p class="signature-title">Créer ici. Penser grand. Aller partout.</p><p class="signature-subtitle" lang="en">From Benin, for the world.</p></div>
@@ -204,6 +207,23 @@
         }
 
         mobileMenu();
+
+        if (!reduced.matches && 'IntersectionObserver' in window) {
+          const video = document.querySelector('.hero-video');
+          const visibleThreshold = 0.5;
+          const playbackObserver = new IntersectionObserver(([entry]) => {
+            if (entry.intersectionRatio < visibleThreshold) return;
+            playbackObserver.disconnect();
+            video.play().catch(() => {});
+          }, { threshold: visibleThreshold });
+          video.addEventListener('play', () => playbackObserver.disconnect(), { once: true });
+          reduced.addEventListener('change', event => {
+            if (!event.matches) return;
+            playbackObserver.disconnect();
+            video.pause();
+          });
+          playbackObserver.observe(video);
+        }
 
         function finish() {
           observer?.disconnect();
