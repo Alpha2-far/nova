@@ -70,9 +70,11 @@ a:focus-visible { outline: 2px solid var(--olive); outline-offset: 6px; border-r
 .hero-intro { min-height: 160px; font-size: 24px; line-height: 40px; color: var(--muted); }
 .hero-action { padding-top: 42px; padding-bottom: 64px; }
 .hero-detail { order: 1; width: 100%; height: 234px; object-fit: cover; border-radius: 24px; }
-.hero-video { display: block; width: 100%; height: auto; aspect-ratio: 1916 / 1078; object-fit: contain; border-radius: 32px; background: var(--ink); }
+.hero-video { display: block; width: 100%; height: auto; aspect-ratio: 1916 / 1078; object-fit: contain; border-radius: 32px; background: var(--ink); pointer-events: none; }
 .hero-signature { display: flex; align-items: center; gap: 24px; padding-top: 56px; }
-.signature-mark { display: flex; width: 72px; height: 72px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 50%; background: var(--sage); color: var(--olive); font-size: 40px; line-height: 48px; font-weight: 600; }
+.signature-portraits { display: flex; flex-shrink: 0; }
+.signature-portraits img { width: 64px; height: 64px; border: 2px solid var(--paper); border-radius: 50%; object-fit: cover; }
+.signature-portraits img + img { margin-inline-start: -18px; }
 .signature-title { font-size: 22px; line-height: 28px; font-weight: 600; }
 .signature-subtitle { padding-top: 12px; font-size: 18px; line-height: 24px; color: var(--muted); }
 
@@ -286,7 +288,7 @@ a:focus-visible { outline: 2px solid var(--olive); outline-offset: 6px; border-r
   .hero-action { padding-block: 32px; }
   .hero-detail { height: auto; }
   .hero-signature { padding-top: 32px; gap: 16px; }
-  .signature-mark { width: 56px; height: 56px; font-size: 32px; }
+  .signature-portraits img { width: 54px; height: 54px; }
   .signature-title { font-size: 20px; line-height: 28px; }
   .signature-subtitle { padding-top: 8px; font-size: 16px; }
   .cta { height: 56px; font-size: 16px; }
@@ -385,7 +387,7 @@ a:focus-visible { outline: 2px solid var(--olive); outline-offset: 6px; border-r
   .hero h1 { font-size: clamp(32px, 10.2vw, 44px); line-height: 1.2; text-align: left; }
   .hero-columns { margin-top: 30px; gap: 30px; }
   .hero-video { grid-row: 1; border-radius: 20px; }
-  .hero-signature { grid-row: 2; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .hero-signature { grid-row: 2; }
   .hero-detail { grid-row: 3; width: 100%; margin-top: 0; aspect-ratio: 405 / 234; border-radius: 20px; }
   .hero-intro { grid-row: 4; font-size: 20px; line-height: 34px; }
   .hero-action { grid-row: 5; margin-top: -6px; }

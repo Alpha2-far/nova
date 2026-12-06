@@ -19,7 +19,7 @@ Puis ouvrir `http://127.0.0.1:4173/`.
 - `PAPER-PLAN.md` : état de la maquette Paper.
 - `ANIMATIONS.md` : effets relevés sur Innovix, cadence NOMA et vérifications.
 
-La version desktop reprend la composition Paper à 1440 px de large. La vidéo d’ouverture conserve son format d’origine sur tous les écrans. Elle se lance en boucle, sans son, lorsqu’au moins la moitié du lecteur est visible, sauf si la préférence de réduction des mouvements est active. Les commandes du navigateur permettent de mettre la vidéo en pause et d’activer le son.
+La version desktop reprend la composition Paper à 1440 px de large. La vidéo d’ouverture conserve son format d’origine sur tous les écrans. Elle se lance en boucle, sans son ni commandes, lorsqu’au moins la moitié du visuel est visible. Si la préférence de réduction des mouvements est active, l’image d’attente reste affichée.
 
 Des règles à 1199, 1023, 809 et 359 px adaptent les colonnes, la typographie, les images et le footer. Sur téléphone, un bouton ouvre les quatre liens de navigation. Le titre du hero s’aligne à gauche. La vidéo et la signature précèdent le visuel secondaire, le texte et le bouton de contact.
 
