@@ -44,3 +44,13 @@ Modèle de référence : `/service/branding-identity` (`image copy 10.png`).
 | Sous-titres & texte | `<h2>` `32px / 38.4px`, `<p>` `20px / 36px` (`margin-top: 20px`) | `<h2>` `28px`, `<p>` `18px` | `<h2>` `24px`, `<p>` `18px` |
 | Renvoi final | Lien vers `portfolio.html` / **Réalisation** associée et `@noma_agencybj` avant le footer commun | Idem | Idem |
 
+---
+
+## 4. Menu déroulant `Pages`, Page `404` et Page `Contact`
+
+| Écran / Composant | Desktop (`1440px`) | Tablette (`1024px`) | Mobile (`390px`) |
+| --- | --- | --- | --- |
+| Menu `Pages` | Panneau flottant centré sous `Pages` (`width: 224px`, `padding: 20px`, `border-radius: 16px`, `gap: 8px`, ombre douce), chevron `180°` | Idem | Accordéon intégré dans `.main-nav` au clic sur `Pages` |
+| Page `404.html` | Sans footer (`min-height` viewport) : illustration gauche (`~540px`) + bloc texte droite (`508px`, `<h1>` `72px` + bouton `Retour à l’accueil`) | Empilé centré ou 2 colonnes souples | Colonne unique : illustration (`277px`) au-dessus du titre `40px` et du bouton |
+| Page `contact.html` | `<h1>` centré `72px` + carte formulaire blanche (`max-width: 900px`, `border-radius: 24px`, champs soulignés `1px`, bouton `Envoyer le message`) + pied de page commun | `<h1>` `56px`, carte pleine largeur utile (`770px`) | `<h1>` `40px`, carte `350px` avec padding réduit |
+

@@ -45,7 +45,64 @@
     }
   }
 
+  function pagesDropdown() {
+    const dropdown = document.querySelector('.nav-dropdown');
+    const toggle = dropdown?.querySelector('.pages-link');
+    const menu = dropdown?.querySelector('.pages-menu');
+    if (!dropdown || !toggle || !menu) return;
+    function setOpen(value) {
+      dropdown.classList.toggle('is-open', value);
+      toggle.setAttribute('aria-expanded', String(value));
+    }
+    toggle.addEventListener('click', event => {
+      event.preventDefault();
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    document.addEventListener('pointerdown', event => {
+      if (dropdown.classList.contains('is-open') && !dropdown.contains(event.target)) setOpen(false);
+    });
+    dropdown.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && dropdown.classList.contains('is-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    phone.addEventListener('change', () => setOpen(false));
+  }
+
+  function contactForm() {
+    const form = document.querySelector('.contact-form');
+    const status = document.getElementById('form-status');
+    if (!form || !status) return;
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const company = String(data.get('company') || '').trim();
+      const expertise = String(data.get('expertise') || '').trim();
+      const details = String(data.get('details') || '').trim();
+      const subject = encodeURIComponent(`Nouveau projet NOMA — ${company || name}`);
+      const bodyLines = [
+        `Nom : ${name}`,
+        `E-mail : ${email}`,
+        company ? `Marque / Entreprise : ${company}` : null,
+        expertise ? `Expertise souhaitée : ${expertise}` : null,
+        '',
+        'Détails du projet :',
+        details
+      ].filter(line => line !== null);
+      const mailto = `mailto:noma.agencybj@gmail.com?subject=${subject}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+      status.innerHTML = `Votre message est prêt pour l’envoi vers <a href="${mailto}">noma.agencybj@gmail.com</a>. Si votre messagerie ne s’est pas ouverte automatiquement, cliquez sur le lien ci-contre ou écrivez-nous sur <a href="https://www.instagram.com/noma_agencybj/" target="_blank" rel="noopener noreferrer">@noma_agencybj</a>.`;
+      status.hidden = false;
+      window.location.href = mailto;
+    });
+  }
+
   mobileMenu();
+  pagesDropdown();
+  contactForm();
 
   if (!reduced.matches && 'IntersectionObserver' in window) {
     const videos = [...document.querySelectorAll('.hero-video, .project-video')];

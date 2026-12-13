@@ -1,0 +1,18 @@
+{
+  "name": "nova-site-skills",
+  "version": "0.1.0",
+  "description": "Compétences pour préparer un site, analyser une référence Framer, maquetter dans Paper et intégrer en HTML.",
+  "bin": {
+    "nova-site-skills": "./bin/nova-site-skills.mjs"
+  },
+  "files": [
+    "bin/nova-site-skills.mjs",
+    "skills/"
+  ],
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "dependencies": {
+    "skills": "1.10.1"
+  }
+}

@@ -29,7 +29,16 @@
         <nav class="main-nav" id="primary-nav" aria-label="Navigation principale">
           <a href="index.html">Home</a>
           <a href="about.html">About</a>
-          <a class="pages-link" href="pages.html">Pages <svg class="chevron" aria-hidden="true"><use href="#chevron-down" /></svg></a>
+          <div class="nav-dropdown">
+            <button class="pages-link" type="button" aria-expanded="false" aria-controls="pages-menu">Pages <svg class="chevron" aria-hidden="true"><use href="#chevron-down" /></svg></button>
+            <div class="pages-menu" id="pages-menu">
+              <a href="portfolio.html" aria-current="page">Nos projets</a>
+              <a href="index.html#services-title">Nos expertises</a>
+              <a href="projects/identite-web-noma.html">Identité &amp; Web</a>
+              <a href="contact.html">Contact</a>
+              <a href="404.html">404</a>
+            </div>
+          </div>
           <a href="contact.html">Contact</a>
         </nav>
         <a class="cta cta-outline" href="contact.html" aria-label="Parlons de votre projet">
