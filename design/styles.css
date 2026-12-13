@@ -105,7 +105,27 @@ a:focus-visible { outline: 2px solid var(--olive); outline-offset: 6px; border-r
 .service-row:hover h3 { color: var(--olive); }
 .service-row:hover .service-arrow { background: var(--sage); color: var(--ink); }
 
-/* Portfolio: six replaceable concepts, 608 × 474 px images at 1440 px. */
+/* Trust Clients: seven verified brands with normalized logo badges and Instagram links. */
+.trust-section { padding-top: 64px; padding-bottom: 32px; }
+.trust-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
+.trust-heading h2 { font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.025em; }
+.trust-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 32px; }
+.trust-card { display: flex; flex: 1 1 280px; max-width: 416px; align-items: center; gap: 12px; min-height: 80px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); transition: background-color 400ms var(--hover-ease), border-color 400ms var(--hover-ease); }
+.trust-badge { display: flex; width: 48px; height: 48px; flex-shrink: 0; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--line); border-radius: 50%; background: #fff; }
+.trust-badge img { width: 100%; height: 100%; object-fit: cover; }
+.trust-badge--contain { padding: 4px; }
+.trust-badge--contain img { object-fit: contain; }
+.trust-badge--dark { border-color: #102018; background: #102018; padding: 4px; }
+.trust-badge--dark img { object-fit: contain; }
+.trust-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 2px; }
+.trust-name { font-size: 16px; line-height: 22px; font-weight: 600; color: var(--ink); }
+.trust-handle { font-size: 13.5px; line-height: 20px; color: var(--muted); overflow-wrap: anywhere; }
+.trust-arrow { display: flex; width: 32px; height: 32px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 50%; background: var(--card); color: var(--muted); transition: background-color 400ms var(--hover-ease), color 400ms var(--hover-ease); }
+.trust-arrow .icon { width: 16px; height: 16px; }
+.trust-card:hover, .trust-card:focus-visible { border-color: var(--sage); background: var(--card); }
+.trust-card:hover .trust-arrow, .trust-card:focus-visible .trust-arrow { background: var(--forest); color: var(--accent); }
+
+/* Portfolio: six real realizations & NOMA proofs, 608 × 474 px frames at 1440 px. */
 .portfolio-section { min-height: 2280px; padding-top: 64px; }
 .portfolio-heading { height: 136px; display: flex; flex-direction: column; gap: 12px; }
 .portfolio-labels { display: flex; justify-content: space-between; }
@@ -113,8 +133,21 @@ a:focus-visible { outline: 2px solid var(--olive); outline-offset: 6px; border-r
 .section-intro { font-size: 20px; line-height: 28px; color: var(--muted); }
 .portfolio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 100px 80px; margin-top: 36px; }
 .project-card { min-height: 574px; }
-.project-media { position: relative; display: block; overflow: hidden; border-radius: 24px; }
-.project-media img { width: 100%; height: 474px; object-fit: cover; }
+.project-media { position: relative; display: block; overflow: hidden; border-radius: 24px; background: var(--card); aspect-ratio: 608 / 474; }
+.project-media > img,
+.project-media > .project-video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 400ms var(--hover-ease); }
+.project-stage { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; padding: 24px; transition: transform 400ms var(--hover-ease); }
+.project-stage--linen { background: var(--linen); }
+.project-stage--sage { background: var(--sage); }
+.project-stage--forest { background: var(--forest); }
+.project-stage--card { background: var(--card); }
+.project-stage--ink { background: var(--ink); }
+.project-video--vertical { display: block; height: 100%; width: auto; max-width: 100%; aspect-ratio: 9 / 16; object-fit: contain; border-radius: 16px; background: #101913; box-shadow: 0 12px 28px #17282029; }
+.project-triptych { display: grid; width: 100%; max-width: 520px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: center; }
+.project-triptych img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; box-shadow: 0 8px 20px #1728201f; }
+.project-showcase { display: grid; width: 100%; max-width: 492px; height: 100%; max-height: 396px; grid-template-columns: 1.05fr 0.95fr; gap: 14px; align-items: stretch; }
+.project-showcase img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+.showcase-stack { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 14px; min-height: 0; }
 .project-caption { padding-top: 24px; }
 .project-caption h3 { font-size: 26px; line-height: 36px; font-weight: 500; letter-spacing: -0.025em; }
 .project-caption h3 a:hover { color: var(--olive); }
@@ -231,7 +264,9 @@ a:focus-visible { outline: 2px solid var(--olive); outline-offset: 6px; border-r
   .service-row:hover h3, .service-row:focus-visible h3 { color: var(--sage); }
   .service-row:hover .service-number, .service-row:focus-visible .service-number { color: var(--sage); }
   .service-row:hover .service-preview, .service-row:focus-visible .service-preview { opacity: 1; transform: translate(-50%, -50%) rotate(7deg); }
-  .project-card:hover .project-media img, .project-card:focus-within .project-media img { transform: scale(1.1); }
+  .project-card:hover .project-media > img, .project-card:focus-within .project-media > img,
+  .project-card:hover .project-media > .project-video, .project-card:focus-within .project-media > .project-video,
+  .project-card:hover .project-stage, .project-card:focus-within .project-stage { transform: scale(1.06); }
   .project-card:hover .project-media::after, .project-card:focus-within .project-media::after { opacity: 0.6; }
   .project-card:hover .project-hover-arrow, .project-card:focus-within .project-hover-arrow { opacity: 1; }
   .vision-card:hover .vision-media img { transform: scale(1.1); }
@@ -274,7 +309,7 @@ a:focus-visible { outline: 2px solid var(--olive); outline-offset: 6px; border-r
   .site-header > .cta-outline .cta-label { display: none; }
   .site-header > .cta-outline { width: 48px; }
   .main-nav { width: min(392px, 55%); }
-  .hero, .about-section, .manifesto, .services-section,
+  .hero, .about-section, .manifesto, .services-section, .trust-section,
   .portfolio-section, .approach-section, .vision-section {
     min-height: 0;
     padding-block: 64px;
@@ -303,10 +338,14 @@ a:focus-visible { outline: 2px solid var(--olive); outline-offset: 6px; border-r
   .service-row { grid-template-columns: minmax(0, 1fr) 40px 48px; gap: 24px; min-height: 128px; padding-inline: 24px; }
   .service-row h3 { font-size: 26px; line-height: 36px; }
   .service-arrow { grid-column: 3; width: 48px; height: 48px; }
+  .trust-section { padding-bottom: 16px; }
+  .trust-heading h2 { font-size: 28px; line-height: 36px; }
+  .trust-grid { gap: 12px; margin-top: 24px; }
+  .trust-card { flex: 1 1 320px; max-width: 100%; }
   .portfolio-heading { height: auto; gap: 16px; }
   .portfolio-grid { gap: 48px 32px; margin-top: 40px; }
   .project-card { min-height: 0; }
-  .project-media img { height: auto; aspect-ratio: 608 / 474; }
+  .project-stage { padding: 18px; }
   .project-caption h3 { font-size: 24px; line-height: 32px; }
   .project-meta { flex-wrap: wrap; gap: 4px 16px; }
   .approach-heading { height: auto; gap: 24px; }
@@ -375,7 +414,7 @@ a:focus-visible { outline: 2px solid var(--olive); outline-offset: 6px; border-r
     transition: opacity 400ms var(--motion-ease), transform 400ms var(--motion-ease), visibility 400ms;
   }
   .nav-toggle[aria-expanded="true"] + .main-nav { visibility: visible; opacity: 1; transform: none; }
-  .hero, .about-section, .manifesto, .services-section,
+  .hero, .about-section, .manifesto, .services-section, .trust-section,
   .portfolio-section, .approach-section, .vision-section { padding-block: 40px; }
   .hero { padding-block: 50px 60px; }
   .hero h1 { font-size: clamp(32px, 10.2vw, 44px); line-height: 1.2; text-align: left; }
@@ -406,9 +445,16 @@ a:focus-visible { outline: 2px solid var(--olive); outline-offset: 6px; border-r
   .service-row h3 { font-size: 20px; line-height: 28px; }
   .service-number { font-size: 16px; line-height: 24px; }
   .service-arrow { width: 44px; height: 44px; }
+  .trust-heading { flex-direction: column; gap: 8px; }
+  .trust-heading h2 { font-size: 26px; line-height: 34px; }
+  .trust-grid { gap: 12px; }
+  .trust-card { flex: 1 1 100%; }
   .portfolio-labels { flex-direction: column; gap: 8px; }
   .section-intro { font-size: 18px; line-height: 28px; }
   .portfolio-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; margin-top: 32px; }
+  .project-stage { padding: 16px; }
+  .project-triptych { gap: 8px; }
+  .project-showcase { gap: 10px; }
   .project-caption { padding-top: 20px; }
   .project-caption h3 { font-size: 22px; line-height: 30px; }
   .project-meta { align-items: flex-start; padding-top: 8px; }
@@ -460,7 +506,9 @@ a:focus-visible { outline: 2px solid var(--olive); outline-offset: 6px; border-r
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
   .reveal, .motion-ready .text-reveal .motion-char { opacity: 1 !important; transform: none !important; }
-  .project-card:hover .project-media img, .project-card:focus-within .project-media img,
+  .project-card:hover .project-media > img, .project-card:focus-within .project-media > img,
+  .project-card:hover .project-media > .project-video, .project-card:focus-within .project-media > .project-video,
+  .project-card:hover .project-stage, .project-card:focus-within .project-stage,
   .vision-card:hover .vision-media img, .motion-arrows > .icon { transform: none !important; }
   .arrow-copy, .service-preview { display: none; }
   .motion-ready .site-header.header--hidden { opacity: 1; transform: none; pointer-events: auto; }
