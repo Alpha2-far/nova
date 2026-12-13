@@ -18,3 +18,4 @@ Relevés effectués sur les pages Innovix de référence et alignés sur le mote
 - **`prefers-reduced-motion: reduce`** : toutes les apparitions s’affichent immédiatement à `opacity: 1` sans translation, les vidéos d’aperçu restent sur leur image d’attente `.webp` et le header reste visible en permanence.
 - **Sans JavaScript** : l’absence de classe `.motion-ready` garantit l’affichage complet de tous les blocs, textes, cartes clients et lecteurs vidéo.
 - **Focus clavier** : la prise de focus dans un élément `.reveal` le révèle instantanément sans transition bloquante.
+

@@ -12,6 +12,7 @@ Les valeurs viennent des animations observées dans Chrome et des paramètres pu
 | Compteur | De 00 à 06 en 1,5 s à chaque retour dans la fenêtre. |
 | Titres, portfolio et vision | Entrée depuis +50 px en 600 ms, après 200 ms. Les cartes alignées sur une même rangée partagent cette cadence. |
 | Expertises | La liste entre d’un bloc depuis +50 px en 600 ms, après 400 ms. Au survol, l’aperçu apparaît et pivote de 7° en 400 ms. |
+| Clients de confiance | Déclenchement à 25 % de visibilité de `.trust-grid` : les sept pastilles arrivent successivement une par une (`0 ms` à `960 ms`, pas de `160 ms`) depuis `+28 px` et échelle `0,97` en `480 ms`, avec relais de flèche au survol. |
 | Liens d’action | Deux flèches se relaient dans le même cadre, en 400 ms après 100 ms pour les boutons principaux et en 400 ms pour les expertises. |
 | Portfolio au survol | Zoom à 1,1, voile à 0,6 et flèche centrée en 400 ms. |
 | Vision au survol | Zoom à 1,1 en 400 ms, après 100 ms. |

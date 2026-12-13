@@ -43,3 +43,4 @@ Modèle de référence : `/service/branding-identity` (`image copy 10.png`).
 | Colonne éditoriale | `max-width: 960px` centré dans `1296px` | `100%` (`770px`) | `100%` (`350px`) |
 | Sous-titres & texte | `<h2>` `32px / 38.4px`, `<p>` `20px / 36px` (`margin-top: 20px`) | `<h2>` `28px`, `<p>` `18px` | `<h2>` `24px`, `<p>` `18px` |
 | Renvoi final | Lien vers `portfolio.html` / **Réalisation** associée et `@noma_agencybj` avant le footer commun | Idem | Idem |
+

@@ -10,6 +10,7 @@
   const entered = new WeakSet();
   let heroHasAppeared = false;
   let observer;
+  let trustObserver;
   let resetObserver;
   let counterFrame;
   let counterDigits;
@@ -71,6 +72,7 @@
 
   function finish() {
     observer?.disconnect();
+    trustObserver?.disconnect();
     resetObserver?.disconnect();
     window.cancelAnimationFrame(counterFrame);
     destroyCarousel?.();
@@ -327,7 +329,7 @@
 
   try {
     document.querySelectorAll('.text-reveal').forEach(splitTitle);
-    document.querySelectorAll('.cta-icon, .service-arrow').forEach(el => {
+    document.querySelectorAll('.cta-icon, .service-arrow, .trust-arrow').forEach(el => {
       const frame = document.createElement('span');
       frame.className = 'motion-arrows';
       frame.setAttribute('aria-hidden', 'true');
@@ -371,6 +373,11 @@
         show(el);
       }
     }));
+    trustObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting || entry.intersectionRatio < 0.25) return;
+      entered.add(entry.target);
+      show(entry.target);
+    }), { threshold: 0.25 });
     resetObserver = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) return;
       if (hero && entry.target === hero) onMount.forEach(reset);
@@ -379,7 +386,11 @@
     root.classList.add('motion-ready');
     const observed = hero ? [hero, ...items] : items;
     observed.forEach(el => {
-      observer.observe(el);
+      if (el.classList && el.classList.contains('trust-grid')) {
+        trustObserver.observe(el);
+      } else {
+        observer.observe(el);
+      }
       resetObserver.observe(el);
     });
     if (!hero) onMount.forEach(item => show(item));
@@ -403,3 +414,4 @@
     reduced.addEventListener('change', event => { if (event.matches) finish(); });
   } catch (error) { finish(); }
 })();
+
