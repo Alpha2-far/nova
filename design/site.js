@@ -52,13 +52,23 @@
     const toggle = dropdown?.querySelector('.pages-link');
     const menu = dropdown?.querySelector('.pages-menu');
     if (!dropdown || !toggle || !menu) return;
+    let closeTimer;
     function setOpen(value) {
+      window.clearTimeout(closeTimer);
       dropdown.classList.toggle('is-open', value);
       toggle.setAttribute('aria-expanded', String(value));
     }
     toggle.addEventListener('click', event => {
       event.preventDefault();
       setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    dropdown.addEventListener('pointerenter', event => {
+      if (phone.matches || event.pointerType !== 'mouse') return;
+      setOpen(true);
+    });
+    dropdown.addEventListener('pointerleave', event => {
+      if (phone.matches || event.pointerType !== 'mouse') return;
+      closeTimer = window.setTimeout(() => setOpen(false), 180);
     });
     document.addEventListener('pointerdown', event => {
       if (dropdown.classList.contains('is-open') && !dropdown.contains(event.target)) setOpen(false);
@@ -109,22 +119,44 @@
   if (!reduced.matches && 'IntersectionObserver' in window) {
     const videos = [...document.querySelectorAll('.hero-video, .project-video')];
     if (videos.length) {
+      const tryPlay = video => {
+        video.muted = true;
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      };
       const playbackObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           const video = entry.target;
-          const minRatio = video.classList.contains('hero-video') ? 0.5 : 0.35;
+          const minRatio = video.classList.contains('hero-video') ? 0.5 : 0.25;
           if (entry.isIntersecting && entry.intersectionRatio >= minRatio) {
-            video.play().catch(() => {});
+            video.dataset.inView = '1';
+            if (video.readyState >= 2) {
+              tryPlay(video);
+            } else {
+              if (!video.dataset.awaitingCanPlay) {
+                video.dataset.awaitingCanPlay = '1';
+                video.addEventListener('canplay', () => {
+                  delete video.dataset.awaitingCanPlay;
+                  if (video.dataset.inView === '1' && !reduced.matches) tryPlay(video);
+                }, { once: true });
+              }
+              if (video.networkState === 0) video.load();
+              tryPlay(video);
+            }
           } else if (!entry.isIntersecting) {
+            video.dataset.inView = '0';
             video.pause();
           }
         });
-      }, { threshold: [0, 0.35, 0.5] });
+      }, { threshold: [0, 0.25, 0.5] });
       videos.forEach(video => playbackObserver.observe(video));
       reduced.addEventListener('change', event => {
         if (!event.matches) return;
         playbackObserver.disconnect();
-        videos.forEach(video => video.pause());
+        videos.forEach(video => {
+          video.dataset.inView = '0';
+          video.pause();
+        });
       });
     }
   }
