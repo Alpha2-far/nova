@@ -12,11 +12,16 @@ Puis ouvrir `http://127.0.0.1:4173/`.
 
 ## Fichiers
 
-- `index.html` : contenu et structure sémantique de Home.
-- `styles.css` : styles, couleurs, typographie et proportions desktop.
-- `assets/` : logos, photos et vidéo NOMA, six concepts fictifs et police Inter.
-- `REFERENCE-PROPORTIONS.md` : relevés de la capture de référence.
-- `PAPER-PLAN.md` : état de la maquette Paper.
+- `index.html` : contenu et structure sémantique de Home (bandeau **Clients de confiance**, six **Réalisations** & **Preuves NOMA**, aperçus d’**Expertises** réels).
+- `portfolio.html` : page portfolio dédiée regroupant les six **Réalisations** et les sept **Clients de confiance**.
+- `projects/*.html` : les six **Pages Réalisations** (`djabi-cafe`, `nanyele`, `hervens-designs`, `making-off-noma`, `exigence-visuelle-140p`, `identite-web-noma`).
+- `services/*.html` : les six **Pages Expertises** (`strategie-communication`, `branding-design-graphique`, `creation-contenu`, `social-media`, `web-design`, `photographie-video`).
+- `styles.css` : styles, couleurs, typographie, cadrage studio et proportions desktop/tablette/mobile.
+- `site.js` : moteur natif d’animations, menu mobile, carrousel Approche et lecture vidéo progressive par `IntersectionObserver`.
+- `assets/` : logos, photos et vidéo NOMA, logos/médias clients (`assets/clients/`), preuves vidéo NOMA (`assets/noma/`), posters WebP et police Inter.
+- `PORTFOLIO.md` : inventaire éditorial des sept **Clients de confiance** et des six **Réalisations**.
+- `REFERENCE-PROPORTIONS.md` & `reference/` : relevés de la référence Home et des pages Phase 2 (`design-system.md`, `artboards.md`, `animations.md`).
+- `PAPER-PLAN.md` : état et repli documenté de la maquette Paper.
 - `ANIMATIONS.md` : effets relevés sur Innovix, cadence NOMA et vérifications.
 
 La version desktop reprend la composition Paper à 1440 px de large. La vidéo d’ouverture conserve son format d’origine sur tous les écrans. Elle se lance en boucle, sans son ni commandes, lorsqu’au moins la moitié du visuel est visible. Si la préférence de réduction des mouvements est active, l’image d’attente reste affichée.
@@ -25,6 +30,6 @@ Des règles à 1199, 1023, 809 et 359 px adaptent les colonnes, la typographie, 
 
 La palette associe le blanc du fond au beige du manifeste, à la sauge des cartes, au vert forêt des boutons et au vert profond du footer. Le vert clair souligne les actions et l’invitation à prendre contact.
 
-Les liens vers About, Pages, Contact, les services, le portfolio, le journal et les projets pointent vers leurs futures pages `.html`. Ces pages ne sont pas créées dans cette étape. Le lien e-mail du footer est opérationnel. Le carrousel Approche suit le comportement d’Innovix avec trois cartes et une boucle manuelle sur desktop, deux cartes et un défilement automatique sur tablette, puis une liste sur téléphone. Le mode de réduction des mouvements affiche les trois cartes en liste.
+Les liens vers `portfolio.html`, les six **Pages Expertises** (`services/*.html`) et les six **Pages Réalisations** (`projects/*.html`) sont actifs. Les pages `about.html`, `services.html`, `pages.html`, `journal.html` et `contact.html` restent prévues pour une étape ultérieure. Le lien e-mail et le lien Instagram du footer sont opérationnels. Le carrousel Approche suit le comportement d’Innovix avec trois cartes et une boucle manuelle sur desktop, deux cartes et un défilement automatique sur tablette, puis une liste sur téléphone. Le mode de réduction des mouvements affiche les trois cartes en liste et garde les vidéos sur leur poster WebP.
 
 Inter est distribuée sous la SIL Open Font License, conservée dans `assets/Inter-LICENSE.txt`.

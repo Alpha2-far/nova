@@ -25,6 +25,7 @@ NOMA revendique un ancrage béninois et une ouverture sur le monde, résumés pa
 | Ambition | Créer au Bénin et porter une vision ouverte sur le monde |
 | Langue de présentation | Français, avec certaines signatures en anglais |
 | Contact fourni | noma.agencybj@gmail.com |
+| Compte Instagram | https://www.instagram.com/noma_agencybj/ |
 
 Le nom **NOMA** exprime une volonté de faire évoluer les idées, les marques et leur manière de communiquer. L’un des visuels l’associe à la formule « Nouvelle marque » et précise :
 
@@ -111,11 +112,19 @@ Notre vision est de contribuer à transformer la communication des marques au B�
 
 **Si vous avez une histoire à raconter, nous sommes prêts à lui donner une image.**
 
+## Clients de confiance et Réalisations
+
+L’inventaire complet des sept **Clients de confiance**, des six **Réalisations** (trois réalisations clients et trois **Preuves NOMA**) et des ressources médias normalisées est consigné dans `design/PORTFOLIO.md` selon le vocabulaire de `GLOSSARY.md`.
+
+- **Clients de confiance** : Hervens Designs, NANYÉLÉ, Djabi Café, Corniche, Sofitel Cotonou, The Beauty Clinic by Shade et Gloya — présentés uniquement avec leur nom, leur logo et leur **Compte Instagram**, sans attribution détaillée d’**Expertises**.
+- **Réalisations** : *Djabi Café*, *NANYÉLÉ*, *Hervens Designs*, ainsi que trois **Preuves NOMA** (*Making-off événementiel NOMA*, *Exigence visuelle 140p NOMA* et *Identité & Web design NOMA*).
+
 ## Contact
 
-**E-mail :** [noma.agencybj@gmail.com](mailto:noma.agencybj@gmail.com)
+**E-mail :** [noma.agencybj@gmail.com](mailto:noma.agencybj@gmail.com)  
+**Compte Instagram :** [https://www.instagram.com/noma_agencybj/](https://www.instagram.com/noma_agencybj/)
 
-La ville, l’adresse, le téléphone, le WhatsApp, les liens de réseaux sociaux, les noms et fonctions de l’équipe, la date de création, les références clients et les modalités des prestations ne sont pas précisés dans les fichiers fournis. Ces informations restent à compléter si elles sont nécessaires à la présentation finale.
+La ville, l’adresse physique, le téléphone, le WhatsApp, les noms et fonctions de l’équipe, la date de création et les modalités tarifaires des prestations ne sont pas précisés dans les fichiers fournis. Ces informations restent à compléter si elles sont nécessaires à la présentation finale.
 
 ## Sources fournies
 
@@ -129,3 +138,4 @@ La ville, l’adresse, le téléphone, le WhatsApp, les liens de réseaux sociau
 | `WhatsApp Image 2026-11-24 at 15.46.53.jpeg` | Univers de marque et invitation à découvrir la vision de l’agence |
 | `WhatsApp Image 2026-11-24 at 15.46.54.jpeg` | Ton de la relation client et message de reconnaissance |
 | Les cinq fichiers `Logo NOMA AGENCY*.png` | Identité visuelle et déclinaisons du logo |
+| `design/A.md`, logos et médias clients | Inventaire des sept **Clients de confiance**, liens de **Compte Instagram**, photos et vidéos des **Réalisations** (`design/PORTFOLIO.md`) |
