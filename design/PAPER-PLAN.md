@@ -59,3 +59,28 @@ Les six illustrations de portfolio sont conservées dans `assets/portfolio-*.svg
 ## Couverture
 
 Le contenu couvre toutes les sections visibles de la référence avec des équivalents NOMA. Les témoignages et les articles sont remplacés par l’approche et la vision. Les projets du portfolio sont explicitement fictifs. Prochaine intervention : terminer et vérifier le footer, puis revoir la Home desktop complète.
+
+---
+
+## Phase 2 — Portfolio, Pages Réalisations et Pages Expertises
+
+### Sources et périmètre Phase 2
+
+- Inventaire et médias : `PORTFOLIO.md`, `../Brief.md`, `../Home.md`, `../GLOSSARY.md`.
+- Relevés Framer mesurés dans Chrome DevTools (`1440 px`, `1024 px`, `390 px`) :
+  - `reference/design-system.md` (correspondance des tokens Innovix vers la charte NOMA et la police `Inter`) ;
+  - `reference/artboards.md` (proportions desktop, tablette et mobile pour **Portfolio**, **Page Réalisation** et **Page Expertise**) ;
+  - `reference/animations.md` (apparitions au chargement, glissement latéral de la carte client, survols et repli `prefers-reduced-motion`).
+- Références visuelles associées : `../image copy 10.png` (`/service/branding-identity`) et `../image copy 11.png` (`/work/ronald-i-personal-portfolio`).
+
+### Écrans Phase 2 prévus
+
+| Écran / Gabarit | Cible HTML | Modèle de référence | Format | Statut maquette |
+| --- | --- | --- | --- | --- |
+| **Portfolio** | `portfolio.html` | Grille NOMA + bandeau **Clients de confiance** | `1440 / 1024 / 390 px` | Repli local documenté (intégré depuis `styles.css` + `reference/artboards.md`) |
+| **Page Réalisation** (×6) | `projects/*.html` | `work/ronald-i-personal-portfolio` (`image copy 11.png`) | `1440 / 1024 / 390 px` | Repli local documenté (`reference/artboards.md`, carte sombre 4 lignes `Client`, `Pays`, `Compte Instagram`, `Publication`) |
+| **Page Expertise** (×6) | `services/*.html` | `service/branding-identity` (`image copy 10.png`) | `1440 / 1024 / 390 px` | Repli local documenté (`reference/artboards.md`, colonne éditoriale `960 px`) |
+
+### État MCP Paper pour la Phase 2
+
+Lors du contrôle du 13 décembre 2026 via `get_basic_info({ fileId: "01M873YHG8G8Q513WS6GQQE1FV" })`, le fichier Paper existant (`NOMA Agency — Home`, page `p-1-0`, artboard `2-0` à `1440 × 8237 px`, 241 nœuds) est lisible en métadonnées mais les appels d’écriture/export (`get_font_family_info`, `get_tokens`) renvoient `Edit access is required to use MCP for this file`. Conformément au repli prévu par `skills/paper-maquetter-site` et `skills/html-integrer-site`, l’intégration Phase 2 s’appuie directement sur le système de design NOMA déjà livré (`styles.css`), les relevés Framer exacts (`reference/*.md`) et la vérification visuelle dans Chrome aux trois largeurs.
