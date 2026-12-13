@@ -1,3 +1,4 @@
 /skills/
 /bin/nova-site-skills.mjs
 /dist/nova-site-skills-*.tgz
+.DS_Store
