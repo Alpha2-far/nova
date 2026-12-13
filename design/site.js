@@ -11,6 +11,7 @@
   let heroHasAppeared = false;
   let observer;
   let trustObserver;
+  let trustCardObserver;
   let resetObserver;
   let counterFrame;
   let counterDigits;
@@ -42,6 +43,7 @@
       });
       open(false);
       header.classList.add('nav-ready');
+      requestAnimationFrame(() => header.classList.add('nav-anim'));
     }
   }
 
@@ -130,6 +132,7 @@
   function finish() {
     observer?.disconnect();
     trustObserver?.disconnect();
+    trustCardObserver?.disconnect();
     resetObserver?.disconnect();
     window.cancelAnimationFrame(counterFrame);
     destroyCarousel?.();
@@ -429,16 +432,24 @@
         entered.add(el);
         show(el);
       }
-    }));
+    }), { rootMargin: '0px 0px -12% 0px' });
     trustObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (!entry.isIntersecting || entry.intersectionRatio < 0.25) return;
+      if (phone.matches) return;
+      if (!entry.isIntersecting || entry.intersectionRatio < 0.15) return;
       entered.add(entry.target);
       show(entry.target);
-    }), { threshold: 0.25 });
+    }), { threshold: 0.15, rootMargin: '0px 0px -22% 0px' });
+    const trustCards = [...document.querySelectorAll('.trust-card')];
+    trustCardObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!phone.matches || !entry.isIntersecting) return;
+      entry.target.classList.add('is-card-visible');
+    }), { threshold: 0.2, rootMargin: '0px 0px -14% 0px' });
     resetObserver = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) return;
       if (hero && entry.target === hero) onMount.forEach(reset);
-      else if (entered.has(entry.target)) reset(entry.target);
+      else if (entry.target.classList && entry.target.classList.contains('trust-card')) {
+        entry.target.classList.remove('is-card-visible');
+      } else if (entered.has(entry.target)) reset(entry.target);
     }), { rootMargin: '72px 0px' });
     root.classList.add('motion-ready');
     const observed = hero ? [hero, ...items] : items;
@@ -450,11 +461,17 @@
       }
       resetObserver.observe(el);
     });
+    trustCards.forEach(card => {
+      trustCardObserver.observe(card);
+      resetObserver.observe(card);
+    });
     if (!hero) onMount.forEach(item => show(item));
     carousel();
     headerMotion();
     document.addEventListener('focusin', event => {
       if (!root.classList.contains('motion-ready')) return;
+      const card = event.target.closest('.trust-card');
+      if (card) card.classList.add('is-card-visible');
       let el = event.target.closest('.reveal');
       while (el) {
         show(el, true);
