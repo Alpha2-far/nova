@@ -112,9 +112,17 @@
     });
   }
 
+  function syncFooterYear() {
+    const year = String(Math.max(2026, new Date().getFullYear()));
+    document.querySelectorAll('.js-year').forEach(el => {
+      el.textContent = year;
+    });
+  }
+
   mobileMenu();
   pagesDropdown();
   contactForm();
+  syncFooterYear();
 
   if (!reduced.matches && 'IntersectionObserver' in window) {
     const videos = [...document.querySelectorAll('.hero-video, .project-video')];
