@@ -1,12 +1,12 @@
 # NOMA Agency — Contenu de la page Home
 
-Version 2 · 24 novembre 2026  
-Sources : `Brief.md`, les visuels NOMA fournis et `image.png` pour la composition.  
-Périmètre de cette étape : **la page Home seule**, adaptée à partir de `image.png`. Le site pourra compter jusqu’à 17 pages, qui seront travaillées ensuite. Les sections ci-dessous sont les blocs de cette Home, pas des pages à créer maintenant.
+Version 3 · Mise à jour Portfolio, Clients de confiance & Pages dédiées  
+Sources : `Brief.md`, `design/PORTFOLIO.md`, `GLOSSARY.md`, les visuels NOMA fournis et `image.png` pour la composition.  
+Périmètre : la page Home enrichie du bandeau **Clients de confiance** et des six vraies **Réalisations** (Phase 1), puis la page portfolio, les six **Pages Réalisations** et les six **Pages Expertises** (Phase 2).
 
-**Principe de navigation :** Home présente une synthèse. Les entrées du header, les catégories du footer et les liens de détail sont destinés à leurs propres pages. Ils ne sont pas transformés en ancres vers les sections de Home. Seule la maquette de Home est créée à cette étape.
+**Principe de navigation :** Home présente une synthèse. Les entrées du header, les catégories du footer et les liens de détail mènent vers leurs pages dédiées (`portfolio.html`, `projects/*.html`, `services/*.html`) sans être transformés en ancres vers les sections de Home.
 
-Les textes ci-dessous sont proposés pour la page. Les six expertises, la vision béninoise et l’e-mail proviennent du brief. Le portfolio utilise des projets fictifs, conformément à la demande ; chaque projet porte la mention « Concept fictif » jusqu’à son remplacement.
+Les textes ci-dessous reprennent les contenus validés de la marque. Les six **Expertises**, la vision béninoise et l’e-mail proviennent du brief ; les **Clients de confiance** et les six **Réalisations** (trois réalisations clients et trois **Preuves NOMA**) proviennent de l’inventaire `design/PORTFOLIO.md`.
 
 ## 1. Header
 
@@ -89,36 +89,44 @@ Depuis le Bénin, nous portons une ambition ouverte sur le monde.
 | 05 | Web design | Prolonger votre univers de marque dans une expérience visuelle pensée pour le web. |
 | 06 | Photographie & vidéo | Donner une image à votre histoire à travers la photographie et la création vidéo. |
 
-**Action des lignes :** flèche diagonale, destinée à ouvrir le détail de l’expertise lors de la conception des pages correspondantes. Ces destinations ne sont pas encore réalisées.
+**Action des lignes :** flèche diagonale ouvrant la **Page Expertise** correspondante (`services/*.html`). Au survol sur desktop, chaque ligne affiche un aperçu issu des médias réels NOMA et des **Réalisations** (voir `design/PORTFOLIO.md`) à la place des anciennes illustrations de démonstration.
 
-Chaque expertise possède sa future page dédiée ; aucune de ces pages n’est conçue maintenant.
+## 5 bis. Clients de confiance — Ils nous font confiance
 
-## 6. Portfolio — Projets fictifs à remplacer
+**Repère :** Clients de confiance.
 
-**Repère :** Explorations créatives.
+**Titre :** Ils nous font confiance.
+
+**Présentation :** bandeau de sept pastilles cliquables affichant chacune le logo normalisé, le nom de marque et un lien uniforme vers le **Compte Instagram** du client (ouverture dans un nouvel onglet, sans attribution d’expertises par client) :
+
+- **Hervens Designs** — `design/assets/clients/logo-hervens.jpg` → https://www.instagram.com/hervensdesignsofficiel/
+- **NANYÉLÉ** — `design/assets/clients/logo-nanyele.jpg` → https://www.instagram.com/p/DgSbw7oNb5A/
+- **Djabi Café** — `design/assets/clients/logo-djabi.jpg` → https://www.instagram.com/djabi_cafe/
+- **Corniche** — `design/assets/clients/logo-corniche.jpg` → https://www.instagram.com/cornichecotonou/
+- **Sofitel Cotonou** — `design/assets/clients/logo-sofitel.jpg` → https://www.instagram.com/sofitelcotonou/
+- **The Beauty Clinic by Shade** — `design/assets/clients/logo-tbcbs.png` → https://www.instagram.com/thebeautyclinicbyshade/
+- **Gloya** — `design/assets/clients/logo-gloya.png` → https://www.instagram.com/gloya.app/
+
+## 6. Portfolio — Réalisations et Preuves NOMA
+
+**Repère :** Réalisations sélectionnées · Bénin.
 
 **Titre :** DES IDÉES QUI PRENNENT FORME.
 
 **Introduction :**
 
-Identités, contenus et expériences visuelles : imaginons ce que nous pourrions créer ensemble.
+Productions clients et créations de l’agence : ce que nous donnons à voir, entre récits visuels, direction artistique et expériences web.
 
-**Mention visible dans l’en-tête du portfolio :** Projets conceptuels fictifs.
+| N° | Réalisation | Domaine | Type | Médias & cadrage | Page Réalisation |
+| --- | --- | --- | --- | --- | --- |
+| 01 | **Djabi Café** | Photographie & vidéo · Social media | Réalisation client | Vidéo paysage (`djabi-video.mp4`, poster `djabi-poster.webp`) en plein cadre, lecture progressive muette à l’entrée dans l’écran | `projects/djabi-cafe.html` |
+| 02 | **NANYÉLÉ** | Photographie & vidéo · Création de contenu | Réalisation client | Vidéo verticale (`nanyele-video.mp4`, poster `nanyele-poster.webp`) en cadrage studio sans rognage | `projects/nanyele.html` |
+| 03 | **Hervens Designs** | Création de contenu · Photographie | Réalisation client | Série de trois photographies 4:5 (`hervens-01..03.jpg`) en mise en scène studio | `projects/hervens-designs.html` |
+| 04 | **Making-off événementiel NOMA** | Photographie & vidéo · Couverture | **Preuve NOMA** | Vidéo verticale (`making-off.mp4`, poster `making-off-poster.webp`) en cadrage studio | `projects/making-off-noma.html` |
+| 05 | **Exigence visuelle 140p NOMA** | Stratégie · Création de contenu | **Preuve NOMA** | Vidéo verticale (`qualite-140p.mp4`, poster `qualite-140p-poster.webp`) en cadrage studio | `projects/exigence-visuelle-140p.html` |
+| 06 | **Identité & Web design NOMA** | Branding · Web design | **Preuve NOMA** | Composition éditoriale à partir des visuels de marque NOMA (`noma-about-editorial.jpg`, `noma-hero-chair.jpg`, `noma-hero-phone.webp`) | `projects/identite-web-noma.html` |
 
-| Projet fictif | Intitulé affiché | Domaine | Direction du visuel |
-| --- | --- | --- | --- |
-| ORÍ | ORÍ — Le café comme un rituel | Branding · Packaging | Deux emballages de café, typographie expressive, olive et crème. |
-| SÈVE | SÈVE — Le soin au naturel | Identité · Direction artistique | Flacons et étiquette minimaliste, sauge, verre et lumière douce. |
-| CASA | CASA — Une autre idée du séjour | Web design · Identité | Interface d’une maison d’hôtes fictive, architecture, compositions éditoriales. |
-| MÓDA | MÓDA — Le style en mouvement | Social media · Contenu | Affiches et contenus d’une marque de mode fictive, grands caractères et silhouettes abstraites. |
-| KÔ | KÔ — Habiter autrement | Branding · Design graphique | Identité d’un studio d’architecture fictif, plans, trames et matières minérales. |
-| SOLA | SOLA — La culture en lumière | Campagne · Création de contenu | Affiche d’un événement culturel fictif, formes solaires et compositions typographiques. |
-
-**Mention sur chaque carte :** Concept fictif.
-
-Les cartes préfigurent des liens vers les futures pages de détail des projets. La page Portfolio et les pages de projet seront travaillées après Home.
-
-Les noms, univers et visuels de cette section sont inventés pour la maquette. Aucun résultat chiffré, client réel, date de livraison ou témoignage ne leur est attribué. Les illustrations sont des compositions graphiques originales de démonstration, remplaçables indépendamment.
+Chaque carte ouvre sa **Page Réalisation** dédiée. Les vidéos du portfolio utilisent un chargement différé avec poster WebP, démarrent en boucle muette à l’entrée dans la fenêtre et restent fixes sous `prefers-reduced-motion: reduce` ou sans JavaScript. Aucune mention fictive ni résultat chiffré inventé ne figure sur les cartes.
 
 ## 7. Notre approche — Remplacement du carrousel d’avis
 
@@ -184,7 +192,7 @@ Chaque entrée de cette colonne mène à sa propre future page, comme dans la r�
 
 Chaque catégorie d’expertise mène à sa propre future page de service. Le footer garde donc son rôle de navigation entre pages.
 
-**Colonne Contact :** noma.agencybj@gmail.com · Bénin.
+**Colonne Contact :** noma.agencybj@gmail.com · Bénin · Compte Instagram : https://www.instagram.com/noma_agencybj/.
 
 **Dernière ligne :** © 2026 NOMA Agency.
 
